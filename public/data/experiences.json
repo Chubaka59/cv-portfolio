@@ -1,0 +1,58 @@
+[
+  {
+    "company": "Microsoft",
+    "role": "Développeur",
+    "location": "San Fransisco",
+    "start": "07/2023",
+    "end": null,
+    "description": [
+      "Analyse, optimisation et correction d’une application existante.",
+      "Conception et amélioration de nouvelles fonctionnalités.",
+      "Maintenance et refactoring du code.",
+      "Collaboration via SVN et méthodologie Agile/Scrum."
+    ],
+    "techs": ["Java", "Angular", "SVN", "Scrum"]
+  },
+  {
+    "company": "Projet Personnel",
+    "role": "Application de comptabilité",
+    "location": "Paris",
+    "start": "08/2025",
+    "end": "10/2025",
+    "description": [
+      "Développement d’un site complet de gestion des ventes et stocks.",
+      "API REST Java / Spring Boot.",
+      "Frontend Angular avec rôles utilisateurs.",
+      "Déploiement VPS Dockerisé avec Nginx."
+    ],
+    "techs": ["Java", "Spring Boot", "Angular", "MySQL", "Docker", "Nginx"]
+  },
+  {
+    "company": "Apple",
+    "role": "Service Desk Technical Analyst",
+    "location": "New York",
+    "start": "07/2018",
+    "end": "08/2022",
+    "description": [
+      "Gestion du parc informatique européen.",
+      "Administration Active Directory, Exchange, Citrix.",
+      "Support technique niveau 2.",
+      "Documentation procédures."
+    ],
+    "techs": ["Active Directory", "Exchange", "Citrix"]
+  },
+  {
+    "company": "Test",
+    "role": "Technicien systèmes et support",
+    "location": "Lille",
+    "start": "03/2017",
+    "end": "07/2018",
+    "description": [
+      "Résolution incidents serveurs Windows.",
+      "Environnements virtualisés.",
+      "Sauvegardes Veeam / Arcserve.",
+      "Maintenance applicative."
+    ],
+    "techs": ["Windows Server", "Veeam", "Virtualisation"]
+  }
+]

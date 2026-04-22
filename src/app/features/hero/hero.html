@@ -1,1 +1,12 @@
-<p>hero works!</p>
+<div class="card">
+  @if (loading) {
+    <p>Chargement...</p>
+  }  @else if (profile) {
+    <p>Bonjour, je suis</p>
+    <h1>{{ profile.name }}</h1>
+    <h3>{{ profile.title }}</h3>
+    <p>{{ profile.summary }}</p>
+  } @else {
+    <p>Impossible de charger le profil</p>
+  }
+</div>

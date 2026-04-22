@@ -1,0 +1,47 @@
+[
+  {
+    "category": "Langages",
+    "items": [
+      { "name": "Java", "level": 90 },
+      { "name": "JavaScript", "level": 75 },
+      { "name": "SQL", "level": 80 },
+      { "name": "HTML", "level": 80 },
+      { "name": "CSS", "level": 75 }
+    ]
+  },
+  {
+    "category": "Frameworks",
+    "items": [
+      { "name": "Spring Boot", "level": 85 },
+      { "name": "JPA", "level": 80 },
+      { "name": "Angular", "level": 75 },
+      { "name": "JUnit", "level": 75 },
+      { "name": "Mockito", "level": 70 }
+    ]
+  },
+  {
+    "category": "Bases de données",
+    "items": [
+      { "name": "MySQL", "level": 85 },
+      { "name": "MongoDB", "level": 70 }
+    ]
+  },
+  {
+    "category": "Outils",
+    "items": [
+      { "name": "Docker", "level": 80 },
+      { "name": "Git", "level": 85 },
+      { "name": "Maven", "level": 80 },
+      { "name": "Gradle", "level": 70 },
+      { "name": "Sonar", "level": 70 }
+    ]
+  },
+  {
+    "category": "Méthodologies",
+    "items": [
+      { "name": "Agile", "level": 85 },
+      { "name": "Scrum", "level": 85 },
+      { "name": "TDD", "level": 70 }
+    ]
+  }
+]

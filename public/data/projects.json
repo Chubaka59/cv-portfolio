@@ -1,0 +1,8 @@
+[
+  {
+    "title": "Application de Comptabilité",
+    "description": "Gestion ventes, stocks, utilisateurs et reporting.",
+    "techs": ["Angular", "Java", "Spring Boot", "MySQL", "Docker"],
+    "github": ""
+  }
+]

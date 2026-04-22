@@ -1,1 +1,25 @@
-<p>skills works!</p>
+<section>
+  <h2>Compétences</h2>
+  @if (loading) {
+    <p>Chargement...</p>
+  } @else {
+    @for (group of skills; track group.category) {
+      <div class="category-card">
+        <h3>{{ group.category }}</h3>
+        <div class="skills-grid">
+          @for (skill of group.items; track skill.name) {
+            <div class="skill-card">
+              <span>{{ skill.name }}</span>
+              <div class="bar">
+                <div
+                  class="fill"
+                  [style.width.%]="skill.level">
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    }
+  }
+</section>

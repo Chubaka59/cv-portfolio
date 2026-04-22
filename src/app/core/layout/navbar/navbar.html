@@ -1,1 +1,52 @@
-<p>navbar works!</p>
+<header class="navbar" [class.scrolled]="isScrolled()">
+  <div class="navbar__container">
+    <!-- Navigation Desktop -->
+    <nav class="navbar__links">
+      <a routerLink="/" fragment="hero">
+        Accueil
+      </a>
+      <a routerLink="/" fragment="about">
+        À propos
+      </a>
+      <a routerLink="/" fragment="skills">
+        Compétences
+      </a>
+      <a routerLink="/" fragment="experience">
+        Expériences
+      </a>
+      <a routerLink="/projects">
+        Projets
+      </a>
+      <a routerLink="/contact">
+        Contact
+      </a>
+    </nav>
+    <!-- Burger Mobile -->
+    <button class="navbar__burger" (click)="toggleMobileMenu()" aria-label="Menu">
+      ☰
+    </button>
+  </div>
+  <!-- Mobile Menu -->
+  @if (isMobileMenuOpen()) {
+    <nav class="navbar__mobile">
+      <a routerLink="/" fragment="hero" (click)="closeMobileMenu()">
+        Accueil
+      </a>
+      <a routerLink="/" fragment="about" (click)="closeMobileMenu()">
+        À propos
+      </a>
+      <a routerLink="/" fragment="skills" (click)="closeMobileMenu()">
+        Compétences
+      </a>
+      <a routerLink="/" fragment="experience" (click)="closeMobileMenu()">
+        Expériences
+      </a>
+      <a routerLink="/projects" (click)="closeMobileMenu()">
+        Projets
+      </a>
+      <a routerLink="/contact" (click)="closeMobileMenu()">
+        Contact
+      </a>
+    </nav>
+  }
+</header>
