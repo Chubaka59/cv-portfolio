@@ -1,0 +1,29 @@
+:host {
+  display: block;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--topbar-height);
+}
+
+.app-main {
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: var(--content-max-width);
+  margin-inline: auto;
+  padding: var(--space-6) var(--space-4);
+}
+
+@media (min-width: 1024px) {
+  .app-shell {
+    padding-top: 0;
+    margin-left: var(--sidebar-width);
+  }
+
+  .app-main {
+    padding: var(--space-7) var(--space-6);
+  }
+}

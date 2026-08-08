@@ -1,0 +1,137 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  height: var(--topbar-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 0 var(--space-4);
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+  transition: box-shadow 0.2s ease, background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.navbar.is-scrolled {
+  box-shadow: var(--shadow-md);
+}
+
+.navbar__brand {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+  min-width: 0;
+}
+
+.navbar__name {
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.navbar__title {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+  display: none;
+}
+
+.navbar__burger {
+  font-size: 1.25rem;
+  color: var(--text-primary);
+  padding: var(--space-2);
+}
+
+.navbar__theme-toggle {
+  font-size: 1.1rem;
+  padding: var(--space-2);
+  border-radius: var(--radius-full);
+}
+
+.navbar__theme-toggle:hover {
+  background: var(--bg-surface-alt);
+}
+
+.navbar__links {
+  position: fixed;
+  top: var(--topbar-height);
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+  padding: var(--space-3) var(--space-4);
+  transform: translateY(-8px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.navbar__links.is-open {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.navbar__links a {
+  padding: var(--space-3) var(--space-2);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: var(--font-size-sm);
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.navbar__links a.is-active,
+.navbar__links a:hover {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+@media (min-width: 1024px) {
+  .navbar {
+    top: 0;
+    left: 0;
+    right: auto;
+    bottom: 0;
+    width: var(--sidebar-width);
+    height: 100vh;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    padding: var(--space-6) var(--space-5);
+    gap: var(--space-6);
+    border-right: 1px solid var(--border);
+    border-bottom: none;
+  }
+
+  .navbar__title {
+    display: block;
+  }
+
+  .navbar__burger {
+    display: none;
+  }
+
+  .navbar__links {
+    position: static;
+    flex: 1;
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+    border-bottom: none;
+    padding: 0;
+    background: transparent;
+  }
+
+  .navbar__theme-toggle {
+    align-self: flex-start;
+    margin-top: auto;
+  }
+}

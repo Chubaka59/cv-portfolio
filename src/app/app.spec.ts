@@ -1,6 +1,8 @@
 import { TestBed } from '@angular/core/testing';
 import { App } from './app';
 import { provideRouter } from '@angular/router';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { By } from '@angular/platform-browser';
 
 describe('App (Angular 20 best practice)', () => {
@@ -8,7 +10,9 @@ describe('App (Angular 20 best practice)', () => {
     await TestBed.configureTestingModule({
       imports: [App],
       providers: [
-        provideRouter([]) // remplace RouterTestingModule (deprecated)
+        provideRouter([]), // remplace RouterTestingModule (deprecated)
+        provideHttpClient(),
+        provideHttpClientTesting()
       ]
     }).compileComponents();
   });

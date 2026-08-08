@@ -1,0 +1,42 @@
+.card {
+  min-height: calc(100vh - var(--topbar-height));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-6) 0;
+}
+
+.card > p:first-of-type {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+h1 {
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+h3 {
+  color: var(--accent);
+  font-weight: 500;
+  font-size: var(--font-size-xl);
+  margin-top: var(--space-1);
+}
+
+.card > p:last-of-type {
+  max-width: 60ch;
+  font-size: var(--font-size-lg);
+  color: var(--text-secondary);
+  margin-top: var(--space-2);
+}
+
+@media (min-width: 1024px) {
+  .card {
+    min-height: 100vh;
+  }
+}

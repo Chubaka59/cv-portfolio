@@ -11,10 +11,11 @@ describe('About', () => {
   let portfolioDataSpy: jasmine.SpyObj<PortfolioData>;
 
   const mockProfile: ProfileModel = {
-    name: 'Joffrey Lefebvre',
+    name: 'John doe',
     title: 'Développeur Java / Angular',
-    github: 'https://github.com/joffrey',
-    linkedin: 'https://linkedin.com/in/joffrey',
+    github: 'https://github.com/test',
+    linkedin: 'https://linkedin.com/in/test',
+    email: 'test@test.com',
     summary: 'Développeur full stack orienté qualité logicielle.',
     about: 'Développeur passionné spécialisé Java, Spring Boot et Angular.'
   };

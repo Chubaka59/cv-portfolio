@@ -1,52 +1,41 @@
-<header class="navbar" [class.scrolled]="isScrolled()">
-  <div class="navbar__container">
-    <!-- Navigation Desktop -->
-    <nav class="navbar__links">
-      <a routerLink="/" fragment="hero">
-        Accueil
-      </a>
-      <a routerLink="/" fragment="about">
-        À propos
-      </a>
-      <a routerLink="/" fragment="skills">
-        Compétences
-      </a>
-      <a routerLink="/" fragment="experience">
-        Expériences
-      </a>
-      <a routerLink="/projects">
-        Projets
-      </a>
-      <a routerLink="/contact">
-        Contact
-      </a>
-    </nav>
-    <!-- Burger Mobile -->
-    <button class="navbar__burger" (click)="toggleMobileMenu()" aria-label="Menu">
-      ☰
-    </button>
-  </div>
-  <!-- Mobile Menu -->
-  @if (isMobileMenuOpen()) {
-    <nav class="navbar__mobile">
-      <a routerLink="/" fragment="hero" (click)="closeMobileMenu()">
-        Accueil
-      </a>
-      <a routerLink="/" fragment="about" (click)="closeMobileMenu()">
-        À propos
-      </a>
-      <a routerLink="/" fragment="skills" (click)="closeMobileMenu()">
-        Compétences
-      </a>
-      <a routerLink="/" fragment="experience" (click)="closeMobileMenu()">
-        Expériences
-      </a>
-      <a routerLink="/projects" (click)="closeMobileMenu()">
-        Projets
-      </a>
-      <a routerLink="/contact" (click)="closeMobileMenu()">
-        Contact
-      </a>
-    </nav>
-  }
+<header class="navbar" [class.is-scrolled]="isScrolled()">
+  <a class="navbar__brand" routerLink="/" fragment="hero" (click)="closeMobileMenu()">
+    <span class="navbar__name">{{ profile?.name ?? 'Portfolio' }}</span>
+    <span class="navbar__title">{{ profile?.title }}</span>
+  </a>
+
+  <button
+    class="navbar__burger"
+    (click)="toggleMobileMenu()"
+    [attr.aria-expanded]="isMobileMenuOpen()"
+    aria-controls="navbar-links"
+    aria-label="Ouvrir le menu">
+    {{ isMobileMenuOpen() ? '✕' : '☰' }}
+  </button>
+
+  <nav id="navbar-links" class="navbar__links" [class.is-open]="isMobileMenuOpen()">
+    <a routerLink="/" fragment="hero" (click)="closeMobileMenu()" [class.is-active]="isHomeRoute() && activeFragment() === 'hero'">
+      Accueil
+    </a>
+    <a routerLink="/" fragment="about" (click)="closeMobileMenu()" [class.is-active]="isHomeRoute() && activeFragment() === 'about'">
+      À propos
+    </a>
+    <a routerLink="/" fragment="skills" (click)="closeMobileMenu()" [class.is-active]="isHomeRoute() && activeFragment() === 'skills'">
+      Compétences
+    </a>
+    <a routerLink="/" fragment="experience" (click)="closeMobileMenu()" [class.is-active]="isHomeRoute() && activeFragment() === 'experience'">
+      Expériences
+    </a>
+    <a routerLink="/projects" routerLinkActive="is-active" (click)="closeMobileMenu()">
+      Projets
+    </a>
+  </nav>
+
+  <button
+    class="navbar__theme-toggle"
+    (click)="theme.toggle()"
+    [attr.aria-pressed]="theme.mode() === 'dark'"
+    aria-label="Basculer le thème clair/sombre">
+    {{ theme.mode() === 'dark' ? '☀️' : '🌙' }}
+  </button>
 </header>

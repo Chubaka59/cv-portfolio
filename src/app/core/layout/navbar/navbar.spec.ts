@@ -1,13 +1,35 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { of } from 'rxjs';
 import { Navbar } from './navbar';
+import { PortfolioData } from '../../services/portfolio-data';
+import { ProfileModel } from '../../../models/profile.model';
 
 describe('Navbar', () => {
   let component: Navbar;
   let fixture: ComponentFixture<Navbar>;
+  let portfolioDataSpy: jasmine.SpyObj<PortfolioData>;
+
+  const mockProfile: ProfileModel = {
+    name: 'John doe',
+    title: 'Développeur Java / Angular',
+    github: 'https://github.com/test',
+    linkedin: 'https://linkedin.com/in/test',
+    email: 'test@test.com',
+    summary: 'Développeur full stack.',
+    about: 'À propos.',
+  };
 
   beforeEach(async () => {
+    portfolioDataSpy = jasmine.createSpyObj('PortfolioData', ['getProfile']);
+    portfolioDataSpy.getProfile.and.returnValue(of(mockProfile));
+
     await TestBed.configureTestingModule({
-      imports: [Navbar]
+      imports: [Navbar],
+      providers: [
+        provideRouter([]),
+        { provide: PortfolioData, useValue: portfolioDataSpy },
+      ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(Navbar);

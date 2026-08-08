@@ -34,10 +34,11 @@ describe('PortfolioData', () => {
   describe('getProfile', () => {
     it('should return profile data', () => {
       const mockProfile: ProfileModel = {
-        name: 'Joffrey Lefebvre',
+        name: 'John doe',
         title: 'Développeur Java / Angular',
         github: 'https://github.com/test',
-        linkedin: 'https://linkedin.com/test',
+        linkedin: 'https://linkedin.com/in/test',
+        email: 'test@test.com',
         summary: 'Résumé',
         about: 'À propos'
       };

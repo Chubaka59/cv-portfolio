@@ -7,7 +7,7 @@ export class ExperienceDatePipe implements PipeTransform {
 
   transform(value: string | null): string {
 
-    if (!value) return 'Présent';
+    if (!value) return 'Maintenant';
 
     const [month, year] = value.split('/');
 

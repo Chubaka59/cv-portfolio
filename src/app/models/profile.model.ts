@@ -3,6 +3,7 @@ export interface ProfileModel {
   title: string;
   github: string;
   linkedin: string;
+  email: string;
   summary: string;
   about: string;
 }

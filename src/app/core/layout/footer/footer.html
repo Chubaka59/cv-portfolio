@@ -1,19 +1,25 @@
 <footer>
   <div class="footer-top">
-    <h3>Joffrey Lefebvre</h3>
+    <h3>{{ profile?.name ?? 'Joffrey Lefebvre' }}</h3>
     <p>
-      Développeur Back-End Java
+      {{ profile?.title ?? 'Développeur Back-End Java' }}
     </p>
     <p>
       Disponible pour rejoindre une équipe technique ambitieuse.
     </p>
   </div>
   <div class="footer-links">
-    <a href="mailto:...">Email</a>
-    <a href="...github...">GitHub</a>
-    <a href="...linkedin...">LinkedIn</a>
+    @if (profile?.email) {
+      <a [href]="'mailto:' + profile!.email">Email</a>
+    }
+    @if (profile?.github) {
+      <a [href]="profile!.github" target="_blank" rel="noopener noreferrer">GitHub</a>
+    }
+    @if (profile?.linkedin) {
+      <a [href]="profile!.linkedin" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    }
   </div>
   <div class="footer-bottom">
-    © 2026 Joffrey Lefebvre · Angular Portfolio
+    © {{ currentYear }} {{ profile?.name ?? 'Joffrey Lefebvre' }} · Angular Portfolio
   </div>
 </footer>
