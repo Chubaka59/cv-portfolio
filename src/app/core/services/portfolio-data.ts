@@ -4,6 +4,7 @@ import {catchError, Observable, of} from 'rxjs';
 import {ProfileModel} from '../../models/profile.model';
 import {SkillModel} from '../../models/skill.model';
 import {ExperienceModel} from '../../models/experience.model';
+import {ProjectModel} from '../../models/project.model';
 
 @Injectable({
   providedIn: 'root',
@@ -30,9 +31,18 @@ export class PortfolioData {
   }
 
   getExperiences(): Observable<ExperienceModel[] | null> {
-    return this.http.get<ExperienceModel[]>('data/experiences.json').pipe(
+    return this.http.get<ExperienceModel[]>('/data/experiences.json').pipe(
       catchError((err) => {
         console.error('Erreur chargement experiences:', err);
+        return of(null);
+      })
+    )
+  }
+
+  getProjects(): Observable<ProjectModel[] | null> {
+    return this.http.get<ProjectModel[]>('/data/projects.json').pipe(
+      catchError((err) => {
+        console.error('Erreur chargement projects:', err);
         return of(null);
       })
     )

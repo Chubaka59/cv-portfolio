@@ -2,7 +2,47 @@
   {
     "title": "Application de Comptabilité",
     "description": "Gestion ventes, stocks, utilisateurs et reporting.",
+    "date": "2024",
     "techs": ["Angular", "Java", "Spring Boot", "MySQL", "Docker"],
-    "github": ""
+    "features": [
+      "Gestion des ventes et de la facturation",
+      "Suivi des stocks en temps réel",
+      "Gestion des utilisateurs et des droits d'accès",
+      "Tableaux de bord et reporting"
+    ],
+    "learnings": [
+      "Approfondissement de l'architecture Spring Boot / Angular",
+      "Mise en place d'une API REST sécurisée",
+      "Conteneurisation d'une application avec Docker"
+    ],
+    "challenges": [
+      "Gestion de la cohérence des stocks en cas d'accès concurrents",
+      "Optimisation des requêtes de reporting sur de gros volumes de données"
+    ],
+    "github": "",
+    "siteUrl": "Plus en ligne car plus utilisé"
+  },
+  {
+    "title": "Portfolio CV",
+    "description": "Site portfolio personnel présentant mon profil, mes compétences, mes expériences et mes projets.",
+    "date": "2026",
+    "techs": ["Angular", "TypeScript", "SCSS", "Express", "SSR"],
+    "features": [
+      "Rendu côté serveur (SSR) avec Angular Universal",
+      "Bascule entre thème clair et sombre avec persistance du choix",
+      "Navigation avec défilement fluide et mise en surbrillance de la section active",
+      "Contenu piloté par des fichiers JSON statiques (profil, compétences, expériences, projets)"
+    ],
+    "learnings": [
+      "Utilisation des composants standalone et de la nouvelle API de contrôle de flux d'Angular 20",
+      "Mise en place du rendu côté serveur (SSR) et gestion des accès au DOM/localStorage de façon sûre",
+      "Mise en place d'un système de design cohérent avec des tokens CSS pour les thèmes clair/sombre"
+    ],
+    "challenges": [
+      "Rendre les services sûrs pour le SSR (accès au DOM/localStorage uniquement côté navigateur)",
+      "Synchroniser le scroll-spy de la navbar avec les sections affichées via IntersectionObserver"
+    ],
+    "github": "https://github.com/Chubaka59/cv-portfolio",
+    "siteUrl": "Pas encore déployé"
   }
 ]

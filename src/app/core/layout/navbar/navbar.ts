@@ -1,16 +1,16 @@
 import { Component, HostListener, OnInit, PLATFORM_ID, afterNextRender, inject, signal } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { filter } from 'rxjs';
 import { PortfolioData } from '../../services/portfolio-data';
 import { ProfileModel } from '../../../models/profile.model';
 import { Theme } from '../../services/theme';
 
-const SECTION_IDS = ['hero', 'about', 'skills', 'experience'];
+const SECTION_IDS = ['hero', 'about', 'skills', 'experience', 'projects'];
 
 @Component({
   selector: 'app-navbar',
-  imports: [RouterLink, RouterLinkActive],
+  imports: [RouterLink],
   templateUrl: './navbar.html',
   styleUrl: './navbar.scss',
 })

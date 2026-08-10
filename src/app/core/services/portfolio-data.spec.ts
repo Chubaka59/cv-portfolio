@@ -8,6 +8,7 @@ import { PortfolioData } from './portfolio-data';
 import { ProfileModel } from '../../models/profile.model';
 import { SkillModel } from '../../models/skill.model';
 import { ExperienceModel } from '../../models/experience.model';
+import { ProjectModel } from '../../models/project.model';
 
 describe('PortfolioData', () => {
   let service: PortfolioData;
@@ -120,7 +121,7 @@ describe('PortfolioData', () => {
         expect(result).toEqual(mockExperiences);
       });
 
-      const req = httpMock.expectOne('data/experiences.json');
+      const req = httpMock.expectOne('/data/experiences.json');
       expect(req.request.method).toBe('GET');
 
       req.flush(mockExperiences);
@@ -131,7 +132,47 @@ describe('PortfolioData', () => {
         expect(result).toBeNull();
       });
 
-      const req = httpMock.expectOne('data/experiences.json');
+      const req = httpMock.expectOne('/data/experiences.json');
+
+      req.flush('error', {
+        status: 500,
+        statusText: 'Server Error'
+      });
+    });
+  });
+
+  describe('getProjects', () => {
+    it('should return projects data', () => {
+      const mockProjects: ProjectModel[] = [
+        {
+          title: 'Application de Comptabilité',
+          description: 'Gestion ventes, stocks, utilisateurs et reporting.',
+          date: '2024',
+          techs: ['Angular', 'Java'],
+          features: ['Gestion des ventes'],
+          learnings: ["Approfondissement de l'architecture Spring Boot"],
+          challenges: ['Gestion de la cohérence des stocks'],
+          github: 'https://github.com/test/comptabilite',
+          siteUrl: 'Plus en ligne car plus utilisé'
+        }
+      ];
+
+      service.getProjects().subscribe(result => {
+        expect(result).toEqual(mockProjects);
+      });
+
+      const req = httpMock.expectOne('/data/projects.json');
+      expect(req.request.method).toBe('GET');
+
+      req.flush(mockProjects);
+    });
+
+    it('should return null on projects error', () => {
+      service.getProjects().subscribe(result => {
+        expect(result).toBeNull();
+      });
+
+      const req = httpMock.expectOne('/data/projects.json');
 
       req.flush('error', {
         status: 500,

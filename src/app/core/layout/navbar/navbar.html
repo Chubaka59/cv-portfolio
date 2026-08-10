@@ -26,7 +26,7 @@
     <a routerLink="/" fragment="experience" (click)="closeMobileMenu()" [class.is-active]="isHomeRoute() && activeFragment() === 'experience'">
       Expériences
     </a>
-    <a routerLink="/projects" routerLinkActive="is-active" (click)="closeMobileMenu()">
+    <a routerLink="/" fragment="projects" (click)="closeMobileMenu()" [class.is-active]="isHomeRoute() && activeFragment() === 'projects'">
       Projets
     </a>
   </nav>

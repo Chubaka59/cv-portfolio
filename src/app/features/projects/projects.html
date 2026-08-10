@@ -1,1 +1,71 @@
-<p>projects works!</p>
+<section id="projects">
+  <h2>Projets</h2>
+  @if (loading) {
+    <p>Chargement...</p>
+  } @else {
+    <div class="projects-grid">
+      @for (project of projects; track project.title) {
+        <article class="project-card">
+          <div class="project-header">
+            <h3>{{ project.title }}</h3>
+            <span class="date">{{ project.date }}</span>
+          </div>
+
+          <p class="description">{{ project.description }}</p>
+
+          <div class="techs">
+            @for (tech of project.techs; track tech) {
+              <span class="badge">{{ tech }}</span>
+            }
+          </div>
+
+          @if (project.features.length) {
+            <div class="details">
+              <h4>Fonctionnalités</h4>
+              <ul>
+                @for (feature of project.features; track feature) {
+                  <li>{{ feature }}</li>
+                }
+              </ul>
+            </div>
+          }
+
+          @if (project.learnings.length) {
+            <div class="details">
+              <h4>Ce que ce projet m'a apporté</h4>
+              <ul>
+                @for (learning of project.learnings; track learning) {
+                  <li>{{ learning }}</li>
+                }
+              </ul>
+            </div>
+          }
+
+          @if (project.challenges.length) {
+            <div class="details">
+              <h4>Défis rencontrés</h4>
+              <ul>
+                @for (challenge of project.challenges; track challenge) {
+                  <li>{{ challenge }}</li>
+                }
+              </ul>
+            </div>
+          }
+
+          <div class="actions">
+            <a class="btn" [href]="project.github" target="_blank" rel="noopener">
+              Voir sur GitHub
+            </a>
+            @if (isValidUrl(project.siteUrl)) {
+              <a class="btn btn-primary" [href]="project.siteUrl" target="_blank" rel="noopener">
+                Voir le site
+              </a>
+            } @else {
+              <span class="btn btn-disabled" aria-disabled="true">{{ project.siteUrl }}</span>
+            }
+          </div>
+        </article>
+      }
+    </div>
+  }
+</section>

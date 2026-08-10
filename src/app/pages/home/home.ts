@@ -3,6 +3,7 @@ import {Hero} from '../../features/hero/hero';
 import {About} from '../../features/about/about';
 import {Skills} from '../../features/skills/skills';
 import {Experience} from '../../features/experience/experience';
+import {Projects} from '../../features/projects/projects';
 
 @Component({
   selector: 'app-home',
@@ -10,7 +11,8 @@ import {Experience} from '../../features/experience/experience';
     Hero,
     About,
     Skills,
-    Experience
+    Experience,
+    Projects
   ],
   templateUrl: './home.html',
   styleUrl: './home.scss',
